@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qusou-mcp-cli"
-version = "0.1.1"
+version = "0.1.2"
 description = "Zero-dependency CLI and MCP client configs for QuSou public Telegram search, OSINT & scam check (qusou.app)"
 readme = "README.md"
 license = "MIT"
@@ -38,6 +38,10 @@ Datasets = "https://qusou.app/datasets"
 
 [project.scripts]
 qusou = "qusou_mcp_cli.cli:main"
+qusou-mcp = "qusou_mcp_cli.mcp_stdio:main"
 
 [tool.setuptools.packages.find]
 include = ["qusou_mcp_cli*"]
+
+[tool.setuptools.package-data]
+qusou_mcp_cli = ["tools_snapshot.json"]
