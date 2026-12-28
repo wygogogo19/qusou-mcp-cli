@@ -1,0 +1,36 @@
+{
+  "name": "qusou-mcp",
+  "version": "0.1.0",
+  "description": "Zero-dependency stdio MCP server (qusou-mcp) for QuSou public Telegram search, OSINT tracing & crypto scam risk checks (20 tools, 1,000 free calls/day/IP)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "qusou-mcp": "bin/qusou-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/qusou-mcp.mjs",
+    "qusou_mcp_cli/tools_snapshot.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "homepage": "https://qusou.app/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wygogogo19/qusou-mcp-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wygogogo19/qusou-mcp-cli/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "telegram",
+    "osint",
+    "scam-detection",
+    "ai-agents",
+    "qusou"
+  ]
+}
