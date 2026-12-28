@@ -4,19 +4,37 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qusou-mcp-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency CLI and MCP client configs for QuSou public Telegram search, OSINT & scam check (qusou.app)"
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
 requires-python = ">=3.9"
 keywords = ["telegram", "mcp", "osint", "search", "scam-detection", "ai-agents"]
 authors = [{name = "QuSou"}]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
 
 [project.urls]
-Homepage = "https://qusou.app/developers"
-Repository = "https://github.com/wygogogo19/qusou-mcp-cli"
+Homepage = "https://qusou.app/"
 Documentation = "https://qusou.app/developers"
+Repository = "https://github.com/wygogogo19/qusou-mcp-cli"
+"Scam Check" = "https://qusou.app/en/safety"
 Datasets = "https://qusou.app/datasets"
+"OSINT Study" = "https://dev.to/qusou/133937-crypto-wallet-mentions-in-7-days-on-public-telegram-why-tron-706-dominates-202-of-2610"
 
 [project.scripts]
 qusou = "qusou_mcp_cli.cli:main"
