@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qusou": {
+      "command": "uvx",
+      "args": ["--from", "qusou-mcp-cli", "qusou-mcp"]
+    }
+  }
+}
