@@ -1,0 +1,1237 @@
+[
+  {
+    "name": "search_telegram_posts",
+    "description": "Full-text search across 72M+ indexed public Telegram posts (news, AI tools, netdisk shares, tutorials, Web3). Supports time-window filtering (since_hours), single-channel scoping, media type, and pagination. For TRC20/EVM/BTC wallet KYT use enrich_crypto_address; for B2B supply/demand leads use find_b2b_leads; for cursor/push monitoring use watch_keyword_delta or subscribe_watch_webhook; for multi-entity comparison use compare_entities_report. Counts toward 1,000 free calls/day/IP (Free Beta).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Search keywords"
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "latest",
+            "relevance"
+          ],
+          "default": "latest"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 5
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1
+        },
+        "since_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720,
+          "description": "Only return posts from the last N hours (1..720)"
+        },
+        "channel": {
+          "type": "string",
+          "description": "Optional @username to restrict search to one public channel"
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "message",
+            "video",
+            "music",
+            "image",
+            "file"
+          ],
+          "default": "message"
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep false for strict clean output"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "took_ms": {
+          "type": "integer"
+        },
+        "hits": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "query",
+        "page",
+        "limit",
+        "total",
+        "hits"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "search_telegram_channels",
+    "description": "Search clean public Telegram channels, groups, and bots by keyword, language, and subscriber count. Counts toward 1,000 free calls/day/IP (Free Beta); 1 credit via x402/API key after that.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Channel topic or keyword"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 5
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 1
+        },
+        "lang": {
+          "type": "string",
+          "description": "Optional language code, e.g. 'zh' or 'en'"
+        },
+        "min_members": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Minimum member count"
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "hits": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "query",
+        "page",
+        "limit",
+        "total",
+        "hits"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_channel_digest",
+    "description": "Fetch clean profile metadata and recent deduplicated posts (with direct t.me links) for a specific public Telegram channel username. 1 credit past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "description": "Telegram handle with or without '@'"
+        }
+      },
+      "required": [
+        "username"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string"
+        },
+        "channel_url": {
+          "type": "string"
+        },
+        "markdown_url": {
+          "type": "string"
+        },
+        "markdown": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "username",
+        "channel_url",
+        "markdown_url",
+        "markdown"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_daily_board",
+    "description": "Read today's deduplicated Telegram daily digest or one of 6 vertical resource boards (movies, ai-github, software, ebooks, quark-pan, web3) in clean Markdown. 1 credit past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "board": {
+          "type": "string",
+          "enum": [
+            "daily",
+            "movies",
+            "ai-github",
+            "software",
+            "ebooks",
+            "quark-pan",
+            "web3"
+          ],
+          "default": "daily"
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "board": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "markdown_url": {
+          "type": "string"
+        },
+        "markdown": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "board",
+        "url",
+        "markdown_url",
+        "markdown"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_keyword_trends",
+    "description": "Telegram attention analytics: daily UTC+8 mention counts, growth percentage, and momentum for 1 to 5 keywords over 3 to 30 days. Costs 2 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "description": "1 to 5 keywords or project names to track"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 30,
+          "default": 7
+        }
+      },
+      "required": [
+        "keywords"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "type": "integer"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "window_start": {
+          "type": "string"
+        },
+        "window_end": {
+          "type": "string"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "days",
+        "timezone",
+        "keywords"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_alpha_radar",
+    "description": "Real-time breakout scanner across clean Telegram channels: surfacing surging $TICKER symbols, EVM contract addresses, and trending AI GitHub repositories with cross-channel deduplication. Costs 3 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "all",
+            "crypto",
+            "ai"
+          ],
+          "default": "all"
+        },
+        "hours": {
+          "type": "integer",
+          "enum": [
+            6,
+            24
+          ],
+          "default": 24
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "hours": {
+          "type": "integer"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "category",
+        "hours",
+        "count",
+        "signals"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "check_scam_risk",
+    "description": "Heuristic scam, rug, and phishing risk check for a Telegram @username, project keyword, or EVM contract address across indexed entities and community warning mentions. Costs 2 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "@username, keyword, or 0x address"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string"
+        },
+        "risk_level": {
+          "type": "string"
+        },
+        "risk_score": {
+          "type": "integer"
+        },
+        "mention_count_30d": {
+          "type": "integer"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "target",
+        "risk_level",
+        "risk_score",
+        "signals"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "get_channel_dossier",
+    "description": "Deep channel intelligence dossier: subscriber stats, 7-day posting cadence, originality ratio, recent clean posts, and related channels for a Telegram @username or ID. Costs 2 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80,
+          "description": "@username, t.me link, or channel ID"
+        }
+      },
+      "required": [
+        "identifier"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "entity": {
+          "type": "object"
+        },
+        "activity": {
+          "type": "object"
+        },
+        "recent_posts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "related_channels": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "entity",
+        "activity",
+        "recent_posts"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "batch_intelligence_scan",
+    "description": "Parallel intelligence scan across 1 to 15 keywords within a 1-to-30 day window, with automatic cross-query deduplication and top-channel aggregation. Saves ~70% LLM context tokens vs single searches. Costs 3 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 15,
+          "description": "1 to 15 keywords or slang terms to scan in parallel"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 7
+        },
+        "limit_per_query": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 5
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "queries"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "queries_run": {
+          "type": "integer"
+        },
+        "days": {
+          "type": "integer"
+        },
+        "since_bj": {
+          "type": "string"
+        },
+        "raw_hits_scanned": {
+          "type": "integer"
+        },
+        "unique_posts_returned": {
+          "type": "integer"
+        },
+        "per_query": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "top_channels": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "queries_run",
+        "unique_posts_returned",
+        "items"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "extract_leads_and_contacts",
+    "description": "Extract structured BD & OSINT leads from matching Telegram posts: deduplicated @handles, bots, channel subscriber counts, external website domains, and GitHub repos. Costs 3 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Single topic/keyword"
+        },
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "description": "Optional list of 1..5 topic keywords"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90,
+          "default": 30
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100,
+          "default": 40
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "days": {
+          "type": "integer"
+        },
+        "posts_scanned": {
+          "type": "integer"
+        },
+        "telegram_leads": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "external_domains": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "github_repos": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "queries",
+        "posts_scanned",
+        "telegram_leads"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "semantic_search_posts",
+    "description": "Natural-language vector semantic search (BAAI/bge-small-zh-v1.5 over pgvector) across 615K+ high-value Chinese Telegram posts — finds relevant discussions even without exact keyword overlap. Costs 2 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Natural-language description or question"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 10
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180,
+          "default": 30
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "query"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "days_requested": {
+          "type": "integer"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "query",
+        "mode",
+        "count",
+        "items"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "search_posts_advanced",
+    "description": "Precision filtered search supporting ISO/Unix since & until date windows, min_views threshold, media_type, sort='views', channel-only browsing (query optional), pagination, and next_since_ts cursor. Costs 2 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional when channel_username is provided"
+        },
+        "channel_username": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Filter or browse inside a specific @channel"
+        },
+        "since": {
+          "type": "string",
+          "description": "Start date/time (YYYY-MM-DD, ISO-8601, or Unix seconds)"
+        },
+        "until": {
+          "type": "string",
+          "description": "End date/time (YYYY-MM-DD, ISO-8601, or Unix seconds)"
+        },
+        "min_views": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "media_type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "video",
+            "music",
+            "image",
+            "file",
+            "other"
+          ]
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "latest",
+            "relevance",
+            "views"
+          ],
+          "default": "latest"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 15
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "estimated_total": {
+          "type": "integer"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_since_ts": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "page",
+        "limit",
+        "estimated_total",
+        "items"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "trace_message_spread",
+    "description": "Trace the earliest origin channel, chronological cross-channel repost timeline, and aggregate views/forwards for a viral Telegram post (by t.me/channel/msg_id link or text excerpt). Costs 3 credits past free tier.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query_or_link": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "t.me/channel/msg_id URL or >=6 char text excerpt"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90,
+          "default": 30
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 50,
+          "default": 25
+        }
+      },
+      "required": [
+        "query_or_link"
+      ]
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "trace_mode": {
+          "type": "string"
+        },
+        "days_window": {
+          "type": "integer"
+        },
+        "origin": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "total_copies_sampled": {
+          "type": "integer"
+        },
+        "distinct_channels": {
+          "type": "integer"
+        },
+        "total_views": {
+          "type": "integer"
+        },
+        "total_forwards": {
+          "type": "integer"
+        },
+        "spread_duration_hours": {
+          "type": "number"
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "trace_mode",
+        "total_copies_sampled",
+        "distinct_channels",
+        "timeline"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "enrich_crypto_address",
+    "description": "Structured Telegram KYT / wallet attribution report for a TRC20 (T...), EVM (0x...), or BTC address. Returns first/last seen timestamps, linked channels & groups, co-occurring addresses (wallet rotation / cluster hints), business & risk tag frequencies (OTC, third-party payment, escrow, scam, address rotation), confidence score, and evidence posts.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "description": "TRC20 (T...), EVM (0x...), or BTC (bc1/1/3...) wallet address."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 80,
+          "default": 40
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "address"
+      ]
+    }
+  },
+  {
+    "name": "extract_address_feed",
+    "description": "Extract public crypto addresses (TRC20/EVM/BTC) from recent Telegram posts matching keywords (defaults to payment/rotation terms). Classifies each mention as new_address, deprecated_address, payout, deposit, or general.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Up to 8 search phrases (optional; defaults to TRC20/USDT payment address announcements)."
+        },
+        "chain": {
+          "type": "string",
+          "enum": [
+            "all",
+            "trc20",
+            "evm",
+            "btc"
+          ],
+          "default": "all"
+        },
+        "since_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720,
+          "default": 72
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100,
+          "default": 40
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  {
+    "name": "watch_keyword_delta",
+    "description": "Cursor-based incremental Telegram monitor designed for cron / n8n / AI agents. Returns only new posts strictly after since_ts, collapses repost duplicates with repost_count, and outputs next_cursor.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Keyword or phrase to monitor (1..80 chars)."
+        },
+        "since_ts": {
+          "description": "Epoch seconds or ISO timestamp cursor (defaults to last 24h)."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50,
+          "default": 20
+        },
+        "dedupe": {
+          "type": "boolean",
+          "default": true
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "find_b2b_leads",
+    "description": "Extract deduplicated B2B seeking/supply leads from recent Telegram posts across Chinese, English, Russian, and Arabic/Persian. Automatically extracts contact @handles, domains, detected language, and intent (seeking, supply, both, general).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Industry or demand keyword (1..80 chars)."
+        },
+        "intent": {
+          "type": "string",
+          "enum": [
+            "all",
+            "seeking",
+            "supply"
+          ],
+          "default": "all"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90,
+          "default": 14
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 50,
+          "default": 25
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "compare_entities_report",
+    "description": "Competitive intelligence matrix comparing 2 to 10 brands, projects, or keywords across public Telegram over 1 to 30 days. Returns Share-of-Voice (%), unique channels, sampled views/forwards, forward rate, heuristic risk/positive signal counts (outage/hack/scam vs launch/upgrade/funding), and top evidence links.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 2,
+          "maxItems": 10,
+          "description": "2 to 10 brands, projects, or keywords to compare"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30,
+          "default": 7
+        },
+        "include_nsfw": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "entities"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "subscribe_watch_webhook",
+    "description": "Manage persistent HTTPS webhook watches that push new deduplicated Telegram keyword matches every ~5 minutes (replaces polling). Actions: create, list, delete, test. SSRF-guarded: HTTPS public hosts only. Optional secret_token enables HMAC-SHA256 X-Webhook-Signature header.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "create",
+            "list",
+            "delete",
+            "test"
+          ],
+          "default": "create"
+        },
+        "webhook_url": {
+          "type": "string",
+          "description": "HTTPS endpoint URL (required for create)"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "description": "1 to 10 keywords to monitor (required for create)"
+        },
+        "watch_id": {
+          "type": "integer",
+          "description": "Watch ID (required for delete/test)"
+        },
+        "dedupe": {
+          "type": "boolean",
+          "default": true
+        },
+        "secret_token": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional HMAC signing secret"
+        }
+      },
+      "required": [
+        "action"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "list_topics_and_categories",
+    "description": "Always free (does not consume daily quota): list QuSou's 21 clean categories and 60 curated topic slugs with direct Markdown URLs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lang": {
+          "type": "string",
+          "enum": [
+            "zh",
+            "en"
+          ],
+          "default": "zh"
+        }
+      }
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "lang": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "featured_topics": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "lang",
+        "categories",
+        "featured_topics"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    }
+  }
+]
