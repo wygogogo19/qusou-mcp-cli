@@ -1,5 +1,7 @@
 # qusou-mcp-cli
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wygogogo19-qusou-mcp-cli-1b3bc5cc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wygogogo19-qusou-mcp-cli-1b3bc5cc)
+
 Zero-dependency Python CLI and ready-to-use Remote MCP client configs for **QuSou** — a free, no-login search engine for public Telegram channels, groups, and posts (680K+ public entities, 72M+ recent posts, 13 languages, SimHash deduplication).
 
 - **Remote MCP endpoint**: https://qusou.app/mcp (Streamable HTTP, 20 read-only tools, **1,000 free calls/day/IP**)
