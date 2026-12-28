@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qusou-mcp-cli"
-version = "0.1.2"
-description = "Zero-dependency CLI and MCP client configs for QuSou public Telegram search, OSINT & scam check (qusou.app)"
+version = "0.1.3"
+description = "Local stdio MCP server (qusou-mcp) and zero-dependency CLI for QuSou public Telegram search, OSINT & scam check"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
