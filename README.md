@@ -6,9 +6,9 @@
 **QuSou MCP Server (`qusou-mcp`)** is a zero-dependency Python **local stdio MCP server** — plus a companion `qusou` CLI — for querying **QuSou's** public Telegram search, OSINT tracing, keyword trend, and crypto scam-check APIs (684K+ public entities, 72M+ recent posts, 13+ languages, SimHash spam filtering, **1,000 free calls/day/IP**, no login required).
 
 - **PyPI package**: https://pypi.org/project/qusou-mcp-cli/
-- **Developer docs**: https://qusou.app/developers
-- **Free scam & wallet risk check**: https://qusou.app/en/safety
-- **Open ecosystem datasets (CC BY 4.0)**: https://qusou.app/datasets
+- **Developer docs**: [Telegram MCP server documentation](https://qusou.app/developers)
+- **Free scam & wallet risk check**: [free Telegram scam and wallet risk check](https://qusou.app/en/safety)
+- **Open ecosystem datasets (CC BY 4.0)**: [open Telegram channel dataset](https://qusou.app/datasets/telegram-chinese-channel-index)
 - **Official Telegram Bot**: https://t.me/qusouappbot
 
 ---
@@ -137,3 +137,9 @@ QuSou indexes **public broadcast Telegram data only**. It does not access privat
 ## License
 
 MIT — see `LICENSE`.
+
+
+## Guides & Research
+
+- [Telegram OSINT search guide](https://qusou.app/guides/telegram-search-engine-osint-socmint) — methodology for investigating public Telegram channels without login.
+- [Telegram MCP for AI agents guide](https://qusou.app/guides/telegram-mcp-ai-agents-b2b-leads-2026) — connecting Claude, Cursor, and research agents to public Telegram data.
