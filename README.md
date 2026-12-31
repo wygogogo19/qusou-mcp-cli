@@ -3,7 +3,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/qusou-mcp-cli.svg)](https://pypi.org/project/qusou-mcp-cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**QuSou MCP Server (`qusou-mcp`)** is a zero-dependency Python **local stdio MCP server** — plus a companion `qusou` CLI — for querying **QuSou's** public Telegram search, OSINT tracing, keyword trend, and crypto scam-check APIs (684K+ public entities, 72M+ recent posts, 13+ languages, SimHash spam filtering, **1,000 free calls/day/IP**, no login required).
+**QuSou MCP Server (`qusou-mcp`)** is a zero-dependency Python **local stdio MCP server** — plus a companion `qusou` CLI — for querying **QuSou's** public Telegram search, OSINT tracing, keyword trend, and crypto scam-check APIs (761K+ public entities — 759K+ channels & 2.5K+ groups — and 89.5M+ indexed posts, 13 languages, SimHash spam filtering, **1,000 free calls/day/IP**, no login required).
 
 - **PyPI package**: https://pypi.org/project/qusou-mcp-cli/
 - **Developer docs**: [Telegram MCP server documentation](https://qusou.app/developers)
@@ -143,3 +143,8 @@ MIT — see `LICENSE`.
 
 - [Telegram OSINT search guide](https://qusou.app/guides/telegram-search-engine-osint-socmint) — methodology for investigating public Telegram channels without login.
 - [Telegram MCP for AI agents guide](https://qusou.app/guides/telegram-mcp-ai-agents-b2b-leads-2026) — connecting Claude, Cursor, and research agents to public Telegram data.
+- [Telegram MCP server for AI agents](https://qusou.app/guides/telegram-mcp-server-ai-agents) — production setup, Streamable HTTP, and bounded pagination patterns.
+- [QuSou vs TGStat comparison](https://qusou.app/vs/tgstat) — historical post search, SimHash spam folding, and no-login access compared.
+- [Top 25 AI & LLM Telegram channels (2026)](https://qusou.app/guides/top-ai-telegram-channels-2026) — live-ranked active public AI channels.
+- [December 2026 Public Telegram Ecosystem Report](https://qusou.app/reports/2026-12) — monthly measurements across dormancy, duplication, and wallet mentions.
+- [Tracing TRC20 scam wallets on public Telegram (KYT playbook)](https://qusou.app/guides/trace-trc20-wallet-telegram-kyt) — practical TRON/USDT address attribution workflow.
